@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <style>
+        *{
+            font-family: Arial, Helvetica, sans-serif;
+            color: rgb(214, 200, 200);
+        }
+        body {
+            background-color: rgb(42, 42, 48);
+        }
+        #tools {
+            height: 50px;
+            width: 100%;
+            justify-content: space-between;
+            display: flex;
+            flex-direction: row; 
+        }
+        .tool {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 40px;
+            width: 40px;
+            margin: 10px;
+        }
+        i {
+            color: rgb(165, 171, 177);
+            font-size: 20px;
+        }
+        .tool {
+            border-radius: 50%;
+            transition: 300ms;
+            line-height: 0;
+            cursor: pointer;
+        }
+        .tool:hover {
+            background-color: rgb(56, 58, 59);
+        }
+        .tool:active {
+            background-color: rgb(114, 119, 119);
+        }
+        #timerContainer {
+            display: flex;
+
+        }
+        .time {
+            font-size: 70px;
+        }
+        #timer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #setTime {
+            border: none;
+            outline: none;
+            background-color: transparent;
+            color: rgb(255, 255, 255);
+            font-size: 80px;
+            width: 350px;
+            text-align: center;
+        }
+            input::-webkit-outer-spin-button,
+            input::-webkit-inner-spin-button{
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .btn {
+            height: 40px;
+            width: 100%;
+            background: rgb(153, 156, 255);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 0;
+            transition: 300ms;
+        }
+        .btn:hover {
+            background: rgb(172, 175, 255);
+            cursor: pointer;
+        }
+        .btn:active {
+            background: rgb(153, 156, 255);
+        }   
+        #btnContainer {
+            position: fixed;
+            bottom: 4%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .btn2 {
+            display: none;
+            height: 40px;
+            width: 220px;
+            background-color: rgb(72, 72, 80);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 200ms;
+            line-height: 0;
+            cursor: pointer;
+        }
+        .btn2:hover {
+            background-color: rgb(85, 85, 94);
+        }
+        .btn2:active {
+            background-color: rgb(72, 72, 80);
+        }
+        .btn3 {
+            display: none;
+            height: 40px;
+            width: 220px;
+            background-color: rgb(110, 80, 65);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 200ms;
+            line-height: 0;
+            cursor: pointer;
+        }
+        .btn3:hover {
+            background-color: rgb(125, 92, 75);
+        }
+        .btn3:active {
+            background-color: rgb(125, 92, 75);
+        }
+        .btn4 {
+            display: none;
+            height: 40px;
+            width: 220px;
+            background-color: rgb(118, 88, 102);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 200ms;
+            line-height: 0;
+            cursor: pointer;
+        }
+        .btn4:hover {
+            background-color: rgb(132, 100, 116);
+        }
+        .btn4:active {
+            background-color: rgb(132, 100, 116);
+        }
+        
+    </style>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-chubby/css/uicons-solid-chubby.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+</head>
+<body>
+    <div id="tools">
+        <div id="sound" class="tool" onclick="alarm()">
+            <i class="fi fi-rr-volume"></i>
+            <i class="fi fi-rr-volume-slash" style="display: none;"></i>
+        </div>
+        <div id="fullScreen" class="tool" onclick="fullScreen()">
+            <i class="fi fi-br-expand"></i>
+        </div>
+    </div>
+    <div id="timerContainer">
+        <div id="timer" style="display: flex; flex-direction: column;" class="time">
+            <input id="setTime" type="text" >
+            <div style="text-align: center; font-size: 8px; ">________________________________</div>
+        </div>
+
+    </div>
+
+    <div id="btnContainer">
+        <div id="startBtn" class="btn">
+            <i class="fi fi-ss-play" style="font-size: 15px; color: rgb(0, 0, 0); "></i>
+        </div>
+        <div id="pauseBtn" class="btn2" style="display: none;">
+            <i class="fi fi-sr-pause" style="font-size: 15px; color: rgb(165, 171, 177); "></i>
+            <i class="fi fi-ss-play" style="font-size: 15px; color: rgb(165, 171, 177); display: none; "></i>
+        </div>
+        <div id="restartBtn"  class="btn2" style="display: none;">
+            <i class="fi fi-br-rotate-right" style="font-size: 15px; color: rgb(165, 171, 177);"></i>
+        </div>
+        <div id="over"  class="btn2" style="display: none; width: 100%;">
+            <i class="fi fi-br-rotate-right" style="font-size: 15px; color: rgb(165, 171, 177);"></i>
+        </div>
+    </div>
+    <audio id="ring" src="alarm.mp3"></audio>
+</body>
+<script src="script.js"></script>
+</html>
